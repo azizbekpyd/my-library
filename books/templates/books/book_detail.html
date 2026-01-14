@@ -1,0 +1,15 @@
+{% extends 'books/base.html' %}
+{% block title %} {{ book.title }} {% endblock %}
+{% block content %}
+<h2>{{ book.title }}</h2>
+
+<p><strong>Author:</strong> {{ book.author }}</p>
+<p><strong>Year:</strong> {{ book.year }}</p>
+<p><strong>Pages:</strong> {{ book.pages }} <p>
+<p><strong>Description:</strong></p>
+<p>{{ book.description }}</p>
+<p><strong>Added on:</strong> {{ book.created_at|date:"d.m.Y H:i" }}</p>
+
+<hr>
+<a href="{% url 'books_list' %}" style="color: #2c3e50;">← Back to list</a>
+{% endblock %}

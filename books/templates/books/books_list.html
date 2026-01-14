@@ -1,0 +1,36 @@
+{% extends 'books/base.html' %} 
+{% block title %} All books {% endblock %} 
+{% block content %}
+<h2>All Books</h2>
+<div style="margin-bottom: 20px; padding: 10px; background-color: #ecf0f1; border-radius: 5px;">
+  <strong>Filter by year:</strong>
+  {% for year in years %}
+      <a href="{% url 'books_by_year' year %}" style="margin: 0 10px; color: #2c3e50; text-decoration: none;">{{ year }}</a>
+  {% endfor %}
+</div>
+{% if books %} 
+{% for book in books %}
+<div
+  style="
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+  "
+>
+  <h3>
+    <a
+      href="{% url 'book_detail' book.id %}"
+      style="color: #2c3e50; text-decoration: none"
+    >
+      {{ book.title }}
+    </a>
+  </h3>
+  <p><strong>Author:</strong> {{ book.author }}</p>
+  <p><strong>Year:</strong> {{ book.year }}</p>
+</div>
+{% endfor %} 
+{% else %}
+<p>No books available yet.</p>
+{% endif %}
+{% endblock %}
